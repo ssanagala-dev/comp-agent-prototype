@@ -922,21 +922,19 @@
       <div style="margin-top:8px;font-size:12.5px;color:var(--mute,#6a7d97);">Not loading? <a href="https://script.google.com/a/macros/salesforce.com/s/AKfycbyBK14R0NvXYuv-kanPxQ8Evq0EMzEp_PcZbv_avRjhc-dExWZyfLepCJWPLPTM0rso/exec" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
     </div>
 
-    <!-- Adoption: internal cloud hosting view (Salesforce SSO); loaded on first open -->
+    <!-- Adoption: internal cloud hosting view. It blocks embedding (frame-ancestors 'none'), so link out instead of an iframe -->
     <div class="mview" id="m-adoption">
       <div style="margin-bottom:14px;">
         <h2>Comp Agent — Adoption</h2>
-        <div style="font-size:13px;color:var(--mute,#6a7d97);margin-top:6px;">Who's using the skill and how adoption is trending. Salesforce login required.</div>
+        <div style="font-size:13px;color:var(--mute,#6a7d97);margin-top:6px;">Who's using the skill and how adoption is trending.</div>
       </div>
-      <div style="border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;">
-        <iframe
-          id="adoptionFrame"
-          data-src="https://cloudhosting.internal.salesforce.com/f/01M1HKJHNCEYJ1PBXQN4DCT94B"
-          style="width:100%;height:1100px;border:none;display:block;background:#f6fafe;"
-          title="Comp Agent Adoption">
-        </iframe>
-      </div>
-      <div style="margin-top:8px;font-size:12.5px;color:var(--mute,#6a7d97);">Not loading? <a href="https://cloudhosting.internal.salesforce.com/f/01M1HKJHNCEYJ1PBXQN4DCT94B" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+      <a href="https://cloudhosting.internal.salesforce.com/f/01M1HKJHNCEYJ1PBXQN4DCT94B" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:18px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px 28px;max-width:720px;">
+        <span style="font-size:34px;line-height:1;">👥</span>
+        <span style="flex:1;">
+          <span style="display:block;font-size:17px;font-weight:800;color:var(--navy,#032d60);">Open the Comp Agent Adoption view ↗</span>
+          <span style="display:block;font-size:13px;color:var(--mute,#6a7d97);margin-top:4px;">Opens in a new tab on Salesforce internal hosting. Salesforce login required. It can't be shown inside the hub.</span>
+        </span>
+      </a>
     </div>
   </div>
 </div>

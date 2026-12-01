@@ -45,6 +45,13 @@
     border-bottom:3px solid transparent;white-space:nowrap;user-select:none;transition:.13s;display:flex;gap:8px;align-items:center;}
   .tab:hover{color:var(--royal);}
   .tab.active{color:var(--royal);border-bottom-color:var(--royal);}
+  /* Metrics sub-tabs */
+  .msubtabs{display:inline-flex;gap:4px;background:var(--sky,#eaf5fe);border-radius:12px;padding:4px;margin-bottom:18px;}
+  .msub{border:none;background:transparent;font:inherit;font-size:13.5px;font-weight:800;color:var(--mute);padding:8px 16px;border-radius:9px;cursor:pointer;}
+  .msub:hover{color:var(--royal);}
+  .msub.active{background:#fff;color:var(--royal);box-shadow:0 1px 3px rgba(3,45,96,.12);}
+  .mview{display:none;}
+  .mview.active{display:block;}
   .tabpill{font-size:9.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#8a5a00;
     background:#ffe9b8;border:1px solid #f2ce7e;border-radius:999px;padding:1px 7px;line-height:1.5;}
   .archlink{color:var(--royal);font-weight:800;text-decoration:none;border-bottom:1.5px solid var(--sky2);}
@@ -891,22 +898,46 @@
 <!-- ============ TAB — METRICS ============ -->
 <div class="panel" id="metrics">
   <div class="sec" style="margin-top:6px;">
-    <div style="margin-bottom:14px;">
-      <h2>Comp Agent — Usage &amp; Performance Metrics</h2>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:#fff8e1;border:1px solid #f6e4bd;border-radius:10px;padding:8px 14px;margin-top:8px;font-size:13px;color:#a86403;">
-        <span>🔄</span><span><b>Manually refreshed</b> — data reflects the latest available snapshot. This dashboard does not auto-update.</span>
+    <div class="msubtabs" role="tablist">
+      <button class="msub active" data-msub="m-usage" role="tab">Usage &amp; Performance</button>
+      <button class="msub" data-msub="m-adoption" role="tab">Adoption</button>
+    </div>
+
+    <!-- Usage & Performance: exec metrics page (comp-agent-metrics.html, served by Apps Script) -->
+    <div class="mview active" id="m-usage">
+      <div style="margin-bottom:14px;">
+        <h2>Comp Agent — Usage &amp; Performance Metrics</h2>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#fff8e1;border:1px solid #f6e4bd;border-radius:10px;padding:8px 14px;margin-top:8px;font-size:13px;color:#a86403;">
+          <span>🔄</span><span><b>Manually refreshed</b> — data reflects the latest available snapshot. This dashboard does not auto-update.</span>
+        </div>
       </div>
+      <div style="border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;">
+        <iframe
+          id="metricsFrame"
+          src="https://script.google.com/a/macros/salesforce.com/s/AKfycbyBK14R0NvXYuv-kanPxQ8Evq0EMzEp_PcZbv_avRjhc-dExWZyfLepCJWPLPTM0rso/exec"
+          style="width:100%;height:1700px;border:none;display:block;background:#f6fafe;"
+          title="Comp Agent Metrics Dashboard">
+        </iframe>
+      </div>
+      <div style="margin-top:8px;font-size:12.5px;color:var(--mute,#6a7d97);">Not loading? <a href="https://script.google.com/a/macros/salesforce.com/s/AKfycbyBK14R0NvXYuv-kanPxQ8Evq0EMzEp_PcZbv_avRjhc-dExWZyfLepCJWPLPTM0rso/exec" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
     </div>
-    <!-- Exec metrics page (comp-agent-metrics.html, served by Apps Script) -->
-    <div style="border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;">
-      <iframe
-        id="metricsFrame"
-        src="https://script.google.com/a/macros/salesforce.com/s/AKfycbyBK14R0NvXYuv-kanPxQ8Evq0EMzEp_PcZbv_avRjhc-dExWZyfLepCJWPLPTM0rso/exec"
-        style="width:100%;height:1700px;border:none;display:block;background:#f6fafe;"
-        title="Comp Agent Metrics Dashboard">
-      </iframe>
+
+    <!-- Adoption: internal cloud hosting view (Salesforce SSO); loaded on first open -->
+    <div class="mview" id="m-adoption">
+      <div style="margin-bottom:14px;">
+        <h2>Comp Agent — Adoption</h2>
+        <div style="font-size:13px;color:var(--mute,#6a7d97);margin-top:6px;">Who's using the skill and how adoption is trending. Salesforce login required.</div>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;">
+        <iframe
+          id="adoptionFrame"
+          data-src="https://cloudhosting.internal.salesforce.com/f/01M1HKJHNCEYJ1PBXQN4DCT94B"
+          style="width:100%;height:1100px;border:none;display:block;background:#f6fafe;"
+          title="Comp Agent Adoption">
+        </iframe>
+      </div>
+      <div style="margin-top:8px;font-size:12.5px;color:var(--mute,#6a7d97);">Not loading? <a href="https://cloudhosting.internal.salesforce.com/f/01M1HKJHNCEYJ1PBXQN4DCT94B" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
     </div>
-    <div style="margin-top:8px;font-size:12.5px;color:var(--mute,#6a7d97);">Not loading? <a href="https://script.google.com/a/macros/salesforce.com/s/AKfycbyBK14R0NvXYuv-kanPxQ8Evq0EMzEp_PcZbv_avRjhc-dExWZyfLepCJWPLPTM0rso/exec" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
   </div>
 </div>
 
@@ -1332,6 +1363,13 @@
   }));
   if(location.hash){const t=document.querySelector('.tab[data-tab="'+location.hash.slice(1)+'"]');if(t)t.click();}
   window.addEventListener('hashchange',()=>{const t=document.querySelector('.tab[data-tab="'+location.hash.slice(1)+'"]');if(t&&!t.classList.contains('active'))t.click();});
+  // Metrics sub-tabs (Usage & Performance / Adoption)
+  document.querySelectorAll('.msub').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.msub').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.mview').forEach(v=>v.classList.toggle('active',v.id===b.dataset.msub));
+    const f=document.querySelector('#'+b.dataset.msub+' iframe[data-src]');
+    if(f&&!f.src){f.src=f.dataset.src;}
+  }));
   document.querySelectorAll('#docs [data-doc]').forEach(a=>a.addEventListener('click',()=>{
     document.querySelectorAll('#docs .dpage').forEach(p=>{p.classList.toggle('on',p.id===a.dataset.doc);const f=p.id===a.dataset.doc&&p.querySelector('iframe[data-src]');if(f&&!f.src)f.src=f.dataset.src;});
     document.querySelectorAll('#docs .dlink').forEach(l=>l.classList.toggle('on',l.dataset.doc===a.dataset.doc));

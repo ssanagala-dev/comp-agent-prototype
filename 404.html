@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Comp Agent has moved</title>
+<script>
+  // The hub now lives on Salesforce internal hosting (Salesforce login). Forward old links, keeping the #tab.
+  var HUB = "https://cloudhosting.internal.salesforce.com/f/01M8XMB79S2J41P99YMEVAD8ZW";
+  var PROTO = "https://cloudhosting.internal.salesforce.com/f/01M8XM3ZC6FK394HXQGX4XYBJB";
+  if (/prototype-slack-skill/.test(location.pathname)) {
+    location.replace(PROTO + (/[?&]v=ga/.test(location.search) ? "#v=ga" : ""));
+  } else {
+    location.replace(HUB + location.hash);
+  }
+</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px">
+  <p>The Comp Agent hub has moved to an internal Salesforce site.
+  <a href="https://cloudhosting.internal.salesforce.com/f/01M8XMB79S2J41P99YMEVAD8ZW">Open it here</a> (Salesforce login required).</p>
+</body>
+</html>
